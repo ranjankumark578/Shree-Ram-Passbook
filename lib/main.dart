@@ -608,7 +608,33 @@ class _ScanPageState extends State<ScanPage> {
       appBar: AppBar(
           title: Text('QR स्क्यान — A/C ${widget.prefs.getString('ac')}')),
       body: Stack(children: [
-        MobileScanner(controller: ctrl, onDetect: onDetect),
+        MobileScanner(
+          controller: ctrl,
+          onDetect: onDetect,
+          errorBuilder: (context, error, child) {
+            final denied =
+                error.errorCode == MobileScannerErrorCode.permissionDenied;
+            return Container(
+              color: Colors.black,
+              padding: const EdgeInsets.all(24),
+              alignment: Alignment.center,
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                const Icon(Icons.no_photography, color: Colors.white, size: 56),
+                const SizedBox(height: 16),
+                Text(
+                    denied
+                        ? 'क्यामेरा अनुमति दिइएको छैन।\nSettings > Apps > m-Passbook > Permissions > Camera > Allow'
+                        : 'क्यामेरा खुलेन (Camera error)\n${error.errorCode.name}: ${error.errorDetails?.message ?? ''}',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.white, fontSize: 16)),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                    onPressed: () => ctrl.start(),
+                    child: const Text('फेरि प्रयास (Retry)')),
+              ]),
+            );
+          },
+        ),
         Align(
           alignment: Alignment.bottomCenter,
           child: Container(
