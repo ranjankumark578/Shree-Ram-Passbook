@@ -23,4 +23,4 @@ jobs:
         with: { gradle-version: '8.7' }
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
-        with: { name: luniva-qr-helper-apk, path: build/outputs/apk/debug/app-debug.apk }
+        with: { name: luniva-qr-helper-apk, path: build/outputs/apk/debug/*.apk }
